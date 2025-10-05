@@ -1,10 +1,11 @@
+
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-export async function POST(req: Request) {
-  try{
+export async function POST(req) {
+  try {
     const { nombre, email, mensaje } = await req.json();
-    if(!nombre || !email || !mensaje) {
+    if (!nombre || !email || !mensaje) {
       return new NextResponse("Faltan campos", { status: 400 });
     }
 
@@ -12,10 +13,7 @@ export async function POST(req: Request) {
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT || 587),
       secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS
-      }
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
     });
 
     const info = await transporter.sendMail({
@@ -23,13 +21,16 @@ export async function POST(req: Request) {
       to: process.env.CONTACT_TO,
       subject: `Nuevo mensaje del blog (de ${nombre})`,
       replyTo: email,
-      text: `De: ${nombre} <${email}>
-\n${mensaje}`
+      text: `De: ${nombre} <${email}>\n\n${mensaje}`,
     });
 
     return NextResponse.json({ ok: true, id: info.messageId });
-  }catch(e:any){
+  } catch (e) {
     console.error(e);
-    return new NextResponse("No se pudo enviar el email. Revisa las variables de entorno.", { status: 500 });
+    return new NextResponse(
+      "No se pudo enviar el email. Revisa las variables de entorno.",
+      { status: 500 }
+    );
   }
 }
+

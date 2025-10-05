@@ -1,8 +1,12 @@
-
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 export async function POST(req) {
+  // Si no hay SMTP configurado, no intentes enviar
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return NextResponse.json({ ok: false, disabled: true }, { status: 200 });
+  }
+
   try {
     const { nombre, email, mensaje } = await req.json();
     if (!nombre || !email || !mensaje) {
@@ -18,7 +22,7 @@ export async function POST(req) {
 
     const info = await transporter.sendMail({
       from: process.env.CONTACT_FROM || "no-reply@stitchcrafts.local",
-      to: process.env.CONTACT_TO,
+      to: process.env.CONTACT_TO || process.env.SMTP_USER,
       subject: `Nuevo mensaje del blog (de ${nombre})`,
       replyTo: email,
       text: `De: ${nombre} <${email}>\n\n${mensaje}`,
@@ -27,10 +31,6 @@ export async function POST(req) {
     return NextResponse.json({ ok: true, id: info.messageId });
   } catch (e) {
     console.error(e);
-    return new NextResponse(
-      "No se pudo enviar el email. Revisa las variables de entorno.",
-      { status: 500 }
-    );
+    return new NextResponse("No se pudo enviar el email.", { status: 500 });
   }
 }
-

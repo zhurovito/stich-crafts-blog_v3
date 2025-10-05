@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 100% 99%;
+  --card: 0 0% 100%;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ====== TEMAS DE FONDO ====== */
+
+/* 1️⃣ Tema original mejorado: Stitch Waves */
+.theme-stitch {
+  @apply bg-stitch-50 text-slate-800 font-body;
+  background-image:
+    radial-gradient(20rem 20rem at 10% -5%, rgba(90,169,255,0.25), transparent),
+    radial-gradient(30rem 20rem at 110% 10%, rgba(167,139,250,0.15), transparent),
+    radial-gradient(50rem 30rem at 50% 120%, rgba(42,133,255,0.10), transparent);
+}
+
+/* 2️⃣ Pastel Rainbow (juvenil, suave, alegre) */
+.theme-pastel {
+  @apply text-slate-800 font-body;
+  background:
+    radial-gradient(30rem 30rem at 10% 10%, rgba(255,210,240,0.45), transparent),
+    radial-gradient(26rem 22rem at 90% 20%, rgba(186,230,253,0.45), transparent),
+    radial-gradient(28rem 24rem at 10% 90%, rgba(187,247,208,0.45), transparent),
+    radial-gradient(30rem 28rem at 90% 85%, rgba(254,215,170,0.45), transparent),
+    #ffffff;
+}
+
+/* 3️⃣ Galaxy Dream (azul noche con estrellas) */
+.theme-galaxy {
+  @apply text-slate-100 font-body;
+  background-color: #0e2f63;
+  background-image:
+    radial-gradient(60rem 40rem at 80% 20%, rgba(90,169,255,0.25), transparent),
+    radial-gradient(50rem 35rem at 15% 80%, rgba(167,139,250,0.20), transparent),
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.45), transparent 2px),
+    radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.35), transparent 2px),
+    radial-gradient(1.5px 1.5px at 75% 40%, rgba(255,255,255,0.35), transparent 3px),
+    radial-gradient(1px 1px at 60% 20%, rgba(255,255,255,0.25), transparent 2px);
+  background-blend-mode: screen, screen, normal, normal, normal, normal;
+}
+
+/* 4️⃣ Confetti Pop (patrón alegre tipo fiesta) */
+.theme-confetti {
+  @apply text-slate-800 font-body;
+  background-color: #f9fbff;
+  background-image:
+    radial-gradient(28rem 28rem at 8% 12%, rgba(90,169,255,0.22), transparent),
+    radial-gradient(26rem 24rem at 92% 80%, rgba(255,128,181,0.18), transparent),
+    url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>\
+<defs>\
+<circle id='d' cx='2' cy='2' r='2' fill='%23b8e0ff'/>\
+</defs>\
+<rect width='160' height='160' fill='none'/>\
+<use href='%23d' x='20'  y='20'/>\
+<use href='%23d' x='60'  y='40'/>\
+<use href='%23d' x='100' y='25'/>\
+<use href='%23d' x='130' y='80'/>\
+<use href='%23d' x='30'  y='120'/>\
+<use href='%23d' x='85'  y='110'/>\
+<use href='%23d' x='140' y='140'/>\
+<g fill='none' stroke-width='5' stroke-linecap='round'>\
+<path d='M20 80 l15 -10' stroke='%23ff80b5'/>\
+<path d='M120 30 l8 12' stroke='%23a78bfa'/>\
+<path d='M70 140 l12 -6' stroke='%232a85ff'/>\
+</g>\
+</svg>");
+  background-size: auto, auto, 160px 160px;
+}
+
+/* ====== TARJETAS DE CRISTAL ====== */
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-soft;
+}

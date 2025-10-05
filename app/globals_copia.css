@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 100% 99%;
+  --card: 0 0% 100%;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply bg-stitch-50 text-slate-800 font-body;
+  background-image:
+    radial-gradient(20rem 20rem at 10% -5%, rgba(90,169,255,0.25), transparent),
+    radial-gradient(30rem 20rem at 110% 10%, rgba(167,139,250,0.15), transparent);
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-soft;
+}

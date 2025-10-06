@@ -1,61 +1,95 @@
-// app/contacto/ContactForm.tsx
-'use client';
+"use client";
+
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 
-type FormValues = { nombre:string; email:string; mensaje:string };
+type FormValues = { nombre: string; email: string; mensaje: string };
 
-export default function ContactForm(){
-  const { register, handleSubmit, reset, formState:{errors, isSubmitting} } = useForm<FormValues>();
-  const [ok, setOk] = useState<string|null>(null);
-  const [err, setErr] = useState<string|null>(null);
+export default function ContactForm() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ mode: "onBlur" });
 
-  const onSubmit = async (data:FormValues)=>{
-    setOk(null); setErr(null);
-    try{
+  const [serverMsg, setServerMsg] = useState<string | null>(null);
+
+  const onSubmit = async (data: FormValues) => {
+    setServerMsg(null);
+    try {
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type":"application/json" },
-        body: JSON.stringify(data)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
-      if(!res.ok) throw new Error(await res.text());
-      setOk("¡Mensaje enviado! Te responderemos pronto.");
+      const body = await res.json();
+      if (!res.ok) throw new Error(body?.error || "No se pudo enviar el mensaje.");
+      setServerMsg("¡Mensaje enviado con éxito! ✅");
       reset();
-    }catch(e:any){
-      setErr(e.message || "Error al enviar. Intenta más tarde.");
+    } catch (err: any) {
+      setServerMsg(err.message || "Error enviando el mensaje.");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="glass p-6 rounded-2xl grid gap-4">
-      <label className="grid gap-1">
-        <span className="font-semibold">Nombre</span>
-        <input className="px-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-stitch-400"
-               {...register("nombre", { required: true, minLength: 2 })} placeholder="Tu nombre" />
-        {errors.nombre && <span className="text-pink-600 text-sm">Escribe tu nombre.</span>}
-      </label>
-
-      <label className="grid gap-1">
-        <span className="font-semibold">Email</span>
-        <input type="email" className="px-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-stitch-400"
-               {...register("email", { required: true, pattern: /.+@.+\\..+/ })} placeholder="tu@email.com" />
-        {errors.email && <span className="text-pink-600 text-sm">Email no válido.</span>}
-      </label>
-
-      <label className="grid gap-1">
-        <span className="font-semibold">Mensaje</span>
-        <textarea rows={5} className="px-4 py-3 rounded-xl border outline-none focus:ring-2 focus:ring-stitch-400"
-                  {...register("mensaje", { required: true, minLength: 10 })} placeholder="Cuéntanos en qué piensas..." />
-        {errors.mensaje && <span className="text-pink-600 text-sm">Escribe un mensaje más largo.</span>}
-      </label>
-
-      <div className="flex items-center gap-3">
-        <button disabled={isSubmitting} className="px-5 py-3 rounded-xl bg-stitch-500 text-white font-semibold disabled:opacity-60">
-          {isSubmitting ? "Enviando..." : "Enviar"}
-        </button>
-        {ok && <span className="text-stitch-700">{ok}</span>}
-        {err && <span className="text-pink-700">{err}</span>}
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-2xl">
+      {/* Nombre */}
+      <div>
+        <label className="block text-sm font-medium">Nombre</label>
+        <input
+          className="mt-1 w-full rounded-xl border px-4 py-3 outline-none focus:ring-2 focus:ring-stitch-400"
+          placeholder="Tu nombre"
+          {...register("nombre", { required: "El nombre es obligatorio" })}
+        />
+        {errors.nombre && (
+          <p className="text-sm text-pink-600 mt-1">{errors.nombre.message}</p>
+        )}
       </div>
+
+      {/* Email */}
+      <div>
+        <label className="block text-sm font-medium">Email</label>
+        <input
+          type="email"
+          className="mt-1 w-full rounded-xl border px-4 py-3 outline-none focus:ring-2 focus:ring-stitch-400"
+          placeholder="tucorreo@dominio.com"
+          {...register("email", {
+            required: "El email es obligatorio",
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: "Email no válido",
+            },
+          })}
+        />
+        {errors.email && (
+          <p className="text-sm text-pink-600 mt-1">{errors.email.message}</p>
+        )}
+      </div>
+
+      {/* Mensaje */}
+      <div>
+        <label className="block text-sm font-medium">Mensaje</label>
+        <textarea
+          className="mt-1 w-full rounded-xl border px-4 py-3 min-h-[120px] outline-none focus:ring-2 focus:ring-stitch-400"
+          placeholder="Cuéntanos tu idea..."
+          {...register("mensaje", { required: "Escribe un mensaje" })}
+        />
+        {errors.mensaje && (
+          <p className="text-sm text-pink-600 mt-1">{errors.mensaje.message}</p>
+        )}
+      </div>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="px-5 py-2.5 rounded-xl bg-stitch-500 text-white font-semibold shadow hover:brightness-110 disabled:opacity-60"
+      >
+        {isSubmitting ? "Enviando..." : "Enviar"}
+      </button>
+
+      {serverMsg && <p className="text-sm mt-2">{serverMsg}</p>}
     </form>
   );
 }
+

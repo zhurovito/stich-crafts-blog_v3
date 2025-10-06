@@ -4,8 +4,8 @@ import CraftCard from "@/components/CraftCard";
 
 export default function Home() {
   const crafts = [
-    { title: "ManosHallowen", img: "/images/manoshallowen.png", href: "/creaciones/llavero-fieltro", tag: "Hallowen" },
-    { title: "Mochila Cazafantasmas", img: "/images/mochila.png", href: "/creaciones/llavero-fieltro", tag: "Hallowen" },
+    { title: "ManosHallowen", img: "/images/manoshallowen.png", href: "/creaciones/manos", tag: "Hallowen" },
+    { title: "Mochila Cazafantasmas", img: "/images/mochila.png", href: "/creaciones/mochila", tag: "Hallowen" },
     
     
   ];

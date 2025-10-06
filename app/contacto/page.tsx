@@ -1,13 +1,13 @@
-// app/contacto/page.tsx
-import Section from "@/components/Section";
 import ContactForm from "./ContactForm";
 
-export const metadata = { title: "Irina Zhurova| Blog de Manualidades" };
-
-export default function Page(){
+export default function ContactoPage() {
   return (
-    <Section title="Contacto" subtitle="¿Tienes una idea o quieres saludar? ¡Escríbenos!">
-      <ContactForm />
-    </Section>
+    <section className="py-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-4xl font-bold mb-3">Contacto</h1>
+        <p className="mb-8">¿Tienes una idea o quieres saludar? ¡Escríbenos!</p>
+        <ContactForm />
+      </div>
+    </section>
   );
 }

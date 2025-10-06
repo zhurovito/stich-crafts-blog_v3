@@ -4,11 +4,11 @@ import CraftCard from "@/components/CraftCard";
 export const metadata = { title: "Irina Zhurova| Blog de Manualidades" };
 
 const items = [
-  { title: "Mochila Cazafantasmas", img: "/images/mochila.png", href: "/creaciones/diadema-orejitas", tag: "Accesorios" },
-  { title: "Manos Hallowen", img: "/images/manoshallowen.png", href: "/creaciones/guirnalda-corazones", tag: "Decoración" },
-  { title: "Llavero de fieltro", img: "/images/cuadroestrella.png", href: "/creaciones/llavero-fieltro", tag: "Fieltro" },
-  { title: "Tarjeta pop-up", img: "/images/img2.svg", href: "/creaciones/tarjeta-pop-up", tag: "Papel" },
-  { title: "Bote portalápices", img: "/images/img3.svg", href: "/creaciones/portalapices", tag: "Reciclaje" },
+  { title: "Mochila Cazafantasmas", img: "/images/mochila.png", href: "/creaciones/mochila", tag: "Accesorios" },
+  { title: "Manos Hallowen", img: "/images/manoshallowen.png", href: "/creaciones/manos", tag: "Decoración" },
+  { title: "Pinta la diagonal", img: "/images/cuadroestrella.png", href: "/creaciones/paisaje", tag: "Cuadros" },
+  { title: "Tarjeta pop-up", img: "/images/enobras.png", href: "/creaciones/tarjeta-pop-up", tag: "Papel" },
+  { title: "Bote portalápices", img: "/images/enobras.png", href: "/creaciones/portalapices", tag: "Reciclaje" },
 ];
 
 export default function Page(){

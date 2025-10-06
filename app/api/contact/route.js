@@ -1,36 +1,52 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-export async function POST(req) {
-  // Si no hay SMTP configurado, no intentes enviar
-  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    return NextResponse.json({ ok: false, disabled: true }, { status: 200 });
-  }
+// Validador simple de email
+function isEmail(s) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+}
 
+export async function POST(req) {
   try {
     const { nombre, email, mensaje } = await req.json();
+
     if (!nombre || !email || !mensaje) {
-      return new NextResponse("Faltan campos", { status: 400 });
+      return NextResponse.json({ error: "Faltan campos" }, { status: 400 });
+    }
+    if (!isEmail(email)) {
+      return NextResponse.json({ error: "Email no válido" }, { status: 400 });
     }
 
+    const host = process.env.SMTP_HOST || "smtp.gmail.com";
+    const port = Number(process.env.SMTP_PORT || 465); // 465 SSL, 587 STARTTLS
+    const user = process.env.SMTP_USER || "";
+    const pass = process.env.SMTP_PASS || "";
+    const to   = process.env.CONTACT_TO || user;
+
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: false,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      host,
+      port,
+      secure: port === 465,   // true si usas 465
+      auth: { user, pass },
     });
 
+    // útil para ver credenciales/puertos al vuelo
+    await transporter.verify();
+
+    // Gmail no permite suplantar remitente. Usamos `from` = tu cuenta y `replyTo` = quien escribe
     const info = await transporter.sendMail({
-      from: process.env.CONTACT_FROM || "no-reply@stitchcrafts.local",
-      to: process.env.CONTACT_TO || process.env.SMTP_USER,
+      from: `"Blog Irina" <${user}>`,
+      to,
+      replyTo: `${nombre} <${email}>`,
       subject: `Nuevo mensaje del blog (de ${nombre})`,
-      replyTo: email,
       text: `De: ${nombre} <${email}>\n\n${mensaje}`,
     });
 
     return NextResponse.json({ ok: true, id: info.messageId });
   } catch (e) {
-    console.error(e);
-    return new NextResponse("No se pudo enviar el email.", { status: 500 });
+    return NextResponse.json(
+      { error: e?.message || "Error enviando" },
+      { status: 500 }
+    );
   }
 }

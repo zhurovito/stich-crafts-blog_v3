@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 const content: Record<string, {title:string, steps:string[], img:string}> = {
 
-"diadema-orejitas": {
+"mochila": {
     title: "Mochila",
     img: "/images/mochila.png",
     steps: [
@@ -15,7 +15,7 @@ const content: Record<string, {title:string, steps:string[], img:string}> = {
       "Añade la anilla para llavero. ¡Listo!"
     ]
   },
-  "guirnalda-corazones": {
+  "manos": {
     title: "Manos Hallowen",
     img: "/images/manoshallowen.png",
     steps: [
@@ -26,15 +26,15 @@ const content: Record<string, {title:string, steps:string[], img:string}> = {
       "Recortar y ¡Listo!"
     ]
   },
-  "llavero-fieltro": {
-    title: "Llavero de fieltro",
-    img: "/images/img1.svg",
+  "paisaje": {
+    title: "Paisaje en perspectiva diagonal ",
+    img: "/images/cuadroestrella1.png",
     steps: [
-      "Pinta tu mano de pintura roja.",
-      "Pon tu mano en una hoja de papel.",
-      "Presionala sobre la hoja y quitala",
-      "Dejala secar.",
-      "Recortar y ¡Listo!"
+      "Imagina escenario y rompe las reglas .",
+      "Pon el foco un un elemento,la estrella, por ejemplo",
+      "Cambia las lineas , ponlas diagonales en el boceto",
+      "Ponte a pintar con colores pasteles.",
+      "Todo menos el elemnto a destacar, ese un color vivo y fuerte"
     ]
   },
   "tarjeta-pop-up": {

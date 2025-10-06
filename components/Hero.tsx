@@ -26,7 +26,7 @@ export default function Hero(){
           transition={{ type: 'spring', stiffness: 100, damping: 12 }}
           className="text-4xl md:text-6xl font-extrabold tracking-tight text-stitch-800"
         >
-          Imagin@.Cre@.Construy-e
+          Imagin@.Cre@.Sueñ@
         </motion.h1>
         <motion.p
           initial={{ y: 20, opacity: 0 }}
